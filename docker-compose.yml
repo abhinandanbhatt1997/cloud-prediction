@@ -1,0 +1,32 @@
+services:
+  s3-storage:
+    image: minio/minio:latest
+    container_name: local_s3_minio
+    ports:
+      - "9000:9000" #API port
+      - "9001:9001" # Webconsole port
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadminpassword
+    command:  server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+  model-registry:
+    image: ghcr.io/mlflow/mlflow:v2.11.3
+    container_name: local_mlflow_registry
+    ports:
+      - "5000:5000"
+    environment:
+      - AWS_ACCESS_KEY_ID=minioadmin
+      - AWS_SECRET_ACCESS_KEY=minioadminpassword
+      - MLFLOW_S3_ENDPOINT_URL=http://local_s3_minio:9000
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:///mlflow.db
+      --default-artifact-root s3://model-artefacts/
+    depends_on:
+      - s3-storage
+volumes:
+  minio_data:

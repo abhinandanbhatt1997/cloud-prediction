@@ -1,0 +1,3 @@
+{"inputs": {"temperature_c": 22.5, "humidity_percent": 55.0, "pressure_lag_3h": 1012.1}}
+{"inputs": {"temperature_c": 35.1, "humidity_percent": 89.0, "pressure_lag_3h": 998.4}}
+{"inputs": {"temperature_c": 12.0, "humidity_percent": 40.0, "pressure_lag_3h": 1020.2}}
